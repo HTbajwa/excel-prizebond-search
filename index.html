@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel File in JS</title>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <center>
+      <h1>PRIZE BOND NUMBER</h1>
+      <input type="file" id="inputfile" accept=".xlsx, .xls" />
+      <label for="">Search PrizeBond:</label>
+      <input id="search" type="text" />
+      <button id="click">Click to Search</button>
+
+      <p id="print" style="font-size: 45px;"></p>
+    </center>
+    <script>
+      const output = document.getElementById("print");
+      const search = document.getElementById("search");
+      const btn = document.getElementById("click");
+      const inputfile = document.getElementById("inputfile");
+
+        inputfile.addEventListener("change",(e)=>{
+            const file=e.target.files[0]
+            const reader=new FileReader()
+            reader.onload=(e)=>{
+                const data=e.target.result
+                console.log(data)
+
+         const workbook=XLSX.read(data,{type:"array"})
+         const sheet=workbook.Sheets[workbook.SheetNames[0]]
+         const json=XLSX.utils.sheet_to_json(sheet)
+         const jsondata=JSON.stringify(json,null,2)
+         const datastring=JSON.parse(jsondata)
+        //  console.log(jsondata)
+             //matiching file instead of only string
+        //  const matching=jsondata.split(",")
+        // console.log(jsondata)
+        // const num=search.value.trim()
+        // const regex=new RegExp(num,"i")
+
+        //  const filematch=jsondata.match(regex)
+     
+        //  console.log("filematch:",filematch)
+        btn.addEventListener("click",()=>{
+            const text=search.value.trim()
+            
+            // const jsonString=jsondata.stringify()
+            console.log(jsondata)
+           const found= datastring.find((elem)=>elem.Prizebond==text)
+            if(found)
+        {
+            console.log("match")
+            output.innerText="Matched!You are winner"
+
+        }
+        else
+        {
+            console.log("not matched")
+             output.innerText="Sorry!Not found"
+        }
+        })
+
+
+            }
+          reader.readAsArrayBuffer(file)
+        })
+
+
+    </script>
+  </body>
+</html>
